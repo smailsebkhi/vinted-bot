@@ -34,7 +34,7 @@ for q in SEARCHES:
         r = s.get("https://www.vinted.fr/api/v2/catalog/items", params={
             "search_text": q, "price_to": MAX_PRICE,
             "order": "newest_first", "per_page": 20}, timeout=20)
-        items = r.json().get("items", [])
+        print(q, r.status_code, r.text[:150]); items = r.json().get("items", [])
     except Exception as e:
         print(q, "erreur", e)
         continue

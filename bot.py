@@ -93,6 +93,7 @@ for qi, q in enumerate(SEARCHES):
             b = b.get("title") or b.get("name")
         b = b or "?"
         txt = (title + " " + b).lower()
+        txt += " " + json.dumps(it.get("item_box"), ensure_ascii=False).lower()
         if not ("nike" in txt or "under armour" in txt or "underarmour" in txt):
             continue
         if any(w in txt for w in BAD):

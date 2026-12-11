@@ -23,7 +23,8 @@ s.headers.update({
     "Accept": "application/json",
     "Accept-Language": "fr-FR,fr;q=0.9",
 })
-s.get("https://www.vinted.fr", timeout=20)  # récupère les cookies
+s.get("https://www.vinted.fr", timeout=20)  # récupère les cookies 
+print("home", s.get("https://www.vinted.fr", timeout=20).status_code, list(s.cookies.keys()))
 
 def price_of(it):
     p = it.get("price")

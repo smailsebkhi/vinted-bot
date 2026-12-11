@@ -92,6 +92,10 @@ for qi, q in enumerate(SEARCHES):
         if isinstance(b, dict):
             b = b.get("title") or b.get("name")
         b = b or "?"
+        box = it.get("item_box") or {}
+        if b == "?":
+            b = box.get("first_line") or "?"
+        size = it.get("size_title") or box.get("second_line") or "?"
         txt = (title + " " + b).lower()
         txt += " " + json.dumps(it.get("item_box"), ensure_ascii=False).lower()
         if not ("nike" in txt or "under armour" in txt or "underarmour" in txt):
@@ -108,7 +112,7 @@ for qi, q in enumerate(SEARCHES):
             "title": title[:250] or "Annonce Vinted",
             "url": u,
             "description": f"💶 {price if price is not None else '?'} €\n"
-                           f"📏 {it.get('size_title', '?')}\n🏷️ {b}\n🔎 {q}",
+                           f"📏 {size}\n🏷️ {b}\n🔎 {q}",
             "color": 0x09B1BA,
         }
         ph = photo_of(it)
